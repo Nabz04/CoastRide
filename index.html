@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoastRide Delivery</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="CoastRide home">
+        <span class="brand-mark">CR</span>
+        <span>CoastRide</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#order">Order</a>
+        <a href="#tracking">Tracking</a>
+      </nav>
+      <a class="header-action" href="#order">Book delivery</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Motorbike delivery for food, groceries, parcels, and more</p>
+          <h1>Fast delivery across the coast, handled by riders who know the road.</h1>
+          <p class="hero-text">
+            Send lunch, market items, documents, medicine, or small packages with reliable bike couriers.
+            Get a quick estimate, choose your item type, and request a rider in seconds.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#order">Start an order</a>
+            <a class="secondary-button" href="#services">View services</a>
+          </div>
+          <div class="trust-row" aria-label="Service highlights">
+            <span>25-60 min delivery</span>
+            <span>Live rider updates</span>
+            <span>Cash or mobile pay</span>
+          </div>
+        </div>
+
+        <div class="bike-scene" aria-label="Illustration of a CoastRide motorbike courier">
+          <div class="sun"></div>
+          <div class="road-line line-one"></div>
+          <div class="road-line line-two"></div>
+          <div class="courier">
+            <div class="delivery-box">Food<br />Parcel</div>
+            <div class="rider-head"></div>
+            <div class="rider-body"></div>
+            <div class="bike-body"></div>
+            <div class="bike-seat"></div>
+            <div class="bike-handle"></div>
+            <div class="wheel wheel-front"></div>
+            <div class="wheel wheel-back"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-band" aria-label="CoastRide service numbers">
+        <div>
+          <strong>8k+</strong>
+          <span>monthly deliveries</span>
+        </div>
+        <div>
+          <strong>4.8/5</strong>
+          <span>customer rating</span>
+        </div>
+        <div>
+          <strong>7 days</strong>
+          <span>riders available</span>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="section-heading">
+          <p class="eyebrow">What we carry</p>
+          <h2>One rider for everyday errands.</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-icon icon-food" aria-hidden="true"></span>
+            <h3>Food orders</h3>
+            <p>Restaurants, home kitchens, snacks, drinks, and packed meals delivered warm and carefully.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon icon-groceries" aria-hidden="true"></span>
+            <h3>Groceries</h3>
+            <p>Market runs, supermarket items, fresh produce, toiletries, and household basics.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon icon-parcel" aria-hidden="true"></span>
+            <h3>Parcels</h3>
+            <p>Small packages, shop purchases, spare parts, gifts, and everyday business deliveries.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon icon-documents" aria-hidden="true"></span>
+            <h3>Documents</h3>
+            <p>Contracts, receipts, office files, school papers, and urgent signed documents.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="order-section" id="order">
+        <div class="order-copy">
+          <p class="eyebrow">Book a rider</p>
+          <h2>Tell us what is moving.</h2>
+          <p>
+            Get a delivery estimate before dispatch, then request a rider for food, groceries, parcels,
+            or documents.
+          </p>
+        </div>
+
+        <form class="order-form" id="deliveryForm">
+          <label>
+            Pickup location
+            <input id="pickup" type="text" placeholder="e.g. Nyali Centre" required />
+          </label>
+          <label>
+            Drop-off location
+            <input id="dropoff" type="text" placeholder="e.g. Bamburi" required />
+          </label>
+          <div class="form-row">
+            <label>
+              Item type
+              <select id="itemType">
+                <option value="food">Food</option>
+                <option value="groceries">Groceries</option>
+                <option value="parcel">Parcel</option>
+                <option value="documents">Documents</option>
+              </select>
+            </label>
+            <label>
+              Distance
+              <select id="distance">
+                <option value="short">Under 3 km</option>
+                <option value="medium">3-8 km</option>
+                <option value="long">8-15 km</option>
+              </select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Delivery speed</legend>
+            <label class="radio-option">
+              <input type="radio" name="speed" value="standard" checked />
+              Standard
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="speed" value="express" />
+              Express
+            </label>
+          </fieldset>
+          <button class="primary-button full-width" type="submit">Request rider</button>
+        </form>
+
+        <aside class="quote-panel" aria-live="polite">
+          <p class="quote-label">Estimated quote</p>
+          <strong id="price">KES 180</strong>
+          <span id="eta">35-45 minutes</span>
+          <div class="summary-list">
+            <p><span>Item</span><b id="summaryItem">Food</b></p>
+            <p><span>Route</span><b id="summaryRoute">Add pickup and drop-off</b></p>
+            <p><span>Speed</span><b id="summarySpeed">Standard</b></p>
+          </div>
+          <p class="confirmation" id="confirmationMessage"></p>
+        </aside>
+      </section>
+
+      <section class="orders-section" id="saved-orders">
+        <div class="section-heading">
+          <p class="eyebrow">MySQL database</p>
+          <h2>Saved delivery requests.</h2>
+          <p>Orders submitted from the form are saved in MySQL and shown here.</p>
+        </div>
+        <div class="orders-toolbar">
+          <strong id="orderCount">0 orders</strong>
+          <button class="secondary-button" id="clearOrders" type="button">Clear orders</button>
+        </div>
+        <div class="orders-list" id="ordersList"></div>
+      </section>
+
+      <section class="tracking-section" id="tracking">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2>From pickup to doorstep.</h2>
+        </div>
+        <div class="timeline">
+          <div>
+            <span>1</span>
+            <h3>Book</h3>
+            <p>Add the pickup, destination, item type, and speed.</p>
+          </div>
+          <div>
+            <span>2</span>
+            <h3>Match</h3>
+            <p>A nearby motorbike rider accepts the delivery.</p>
+          </div>
+          <div>
+            <span>3</span>
+            <h3>Ride</h3>
+            <p>Track status while your item is on the way.</p>
+          </div>
+          <div>
+            <span>4</span>
+            <h3>Receive</h3>
+            <p>Confirm delivery and pay using your preferred method.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>CoastRide Delivery</p>
+      <p>Motorbike courier service for food, groceries, parcels, and documents.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
